@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla | Model Y L Premium</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;700&display=swap');
+
+:root {
+    --color-black: #020202;
+    --color-white: #ffffff;
+    --scheme-1-bg: #ffffff;
+    --scheme-1-text: #000000;
+    --scheme-2-bg: #191919;
+    --scheme-2-text: #ffffff;
+    --border-dark-15: rgba(0, 0, 0, 0.15);
+    --border-white-20: rgba(255, 255, 255, 0.2);
+    --page-padding: 64px;
+    --section-padding-lg: 112px;
+    --section-padding-md: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--scheme-1-text);
+    background: var(--scheme-1-bg);
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn-fill-black { background: var(--color-black); border-color: var(--color-black); color: var(--color-white); }
+.btn-fill-white { background: var(--color-white); border-color: var(--color-white); color: var(--color-black); }
+.btn-outline-white { border-color: var(--border-white-20); color: var(--color-white); }
+.btn-outline-dark { border-color: var(--border-dark-15); color: var(--color-black); }
+.btn-link-dark { color: var(--color-black); padding-left: 0; padding-right: 0; }
+.btn-link-white { color: var(--color-white); padding-left: 0; padding-right: 0; }
+.btn-link-dark svg, .btn-link-white svg { width: 24px; height: 24px; }
+
+.container { max-width: 1280px; margin: 0 auto; width: 100%; }
+
+/* Navbar */
+.navbar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--page-padding);
+    background: var(--scheme-1-bg);
+}
+.navbar .container { display: flex; align-items: center; gap: 32px; }
+.nav-content { flex: 1; display: flex; }
+.nav-logo { width: 84px; height: 36px; overflow: hidden; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { font-size: 16px; line-height: 1.5; }
+.nav-dropdown { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.nav-dropdown img { width: 24px; height: 24px; }
+.nav-actions { flex: 1; display: flex; justify-content: flex-end; }
+
+/* Hero */
+.hero {
+    height: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--page-padding);
+    position: relative;
+    overflow: hidden;
+}
+.hero img.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    max-width: 768px;
+    text-align: center;
+    color: var(--color-white);
+}
+.hero-inner h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.2;
+    letter-spacing: -0.72px;
+}
+.hero-inner p.subtitle { font-size: 18px; line-height: 1.5; }
+.hero-actions { display: flex; gap: 16px; }
+
+/* Section base */
+.section { padding: var(--section-padding-lg) var(--page-padding); display: flex; flex-direction: column; align-items: center; }
+.section.light { background: var(--scheme-1-bg); color: var(--scheme-1-text); }
+.section.dark { background: var(--scheme-2-bg); color: var(--scheme-2-text); }
+
+/* FSD split section */
+.split { display: flex; align-items: center; gap: 80px; width: 100%; }
+.split-content { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+.split-title h2 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.2;
+    letter-spacing: -0.52px;
+    margin-bottom: 24px;
+}
+.split-title p { font-size: 18px; line-height: 1.5; }
+.stats-row { display: flex; gap: 24px; padding: 8px 0; }
+.stat-item { flex: 1; }
+.stat-item .stat-num {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.2;
+    letter-spacing: -0.52px;
+}
+.stat-item .stat-label { font-size: 16px; line-height: 1.5; }
+.split-actions { display: flex; gap: 24px; align-items: center; }
+.split-image { flex: 1; aspect-ratio: 600 / 400; }
+.split-image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Products */
+.section-title { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 768px; text-align: center; margin-bottom: 64px; }
+.tagline { font-size: 16px; font-weight: 600; }
+.section-title h2 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.2;
+    letter-spacing: -0.52px;
+}
+.section-title p { font-size: 18px; line-height: 1.5; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 48px;
+    width: 100%;
+    margin-bottom: 64px;
+}
+.product { display: flex; flex-direction: column; gap: 16px; }
+.product-image { aspect-ratio: 394.67 / 486.4; width: 100%; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; }
+.product-info { display: flex; flex-direction: column; gap: 8px; }
+.product-name { font-weight: 600; font-size: 18px; line-height: 1.5; }
+.product-category { font-size: 14px; line-height: 1.5; color: rgba(0,0,0,0.6); }
+.product-price { font-weight: 600; font-size: 22px; line-height: 1.5; }
+
+/* Process */
+.process-cols { display: flex; gap: 48px; width: 100%; margin-bottom: 80px; }
+.process-col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.process-col img.icon { width: 48px; height: 48px; }
+.process-col h3 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.3;
+    letter-spacing: -0.36px;
+}
+.process-col p { font-size: 16px; line-height: 1.5; }
+
+/* Footer */
+.footer-content { display: flex; align-items: center; gap: 32px; width: 100%; margin-bottom: 80px; }
+.footer-logo { flex: 1; width: 84px; height: 28px; filter: invert(1) brightness(2); }
+.footer-links { flex: 1; display: flex; gap: 32px; justify-content: center; font-weight: 600; font-size: 14px; }
+.footer-social { flex: 1; display: flex; gap: 12px; justify-content: flex-end; }
+.footer-social img { width: 24px; height: 24px; }
+.footer-credits { display: flex; flex-direction: column; align-items: center; gap: 32px; width: 100%; }
+.footer-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.2); border: none; }
+.footer-bottom-row { display: flex; gap: 24px; font-size: 14px; }
+.footer-bottom-row a { text-decoration: underline; }
+
+@media (max-width: 900px) {
+    :root { --page-padding: 24px; --section-padding-lg: 64px; --section-padding-md: 48px; }
+    .nav-links { display: none; }
+    .hero-inner h1 { font-size: 40px; }
+    .hero { height: 600px; }
+    .split { flex-direction: column; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-cols { flex-direction: column; gap: 40px; }
+    .footer-content { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .footer-links { flex-wrap: wrap; justify-content: flex-start; }
+    .footer-social { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <div class="nav-content">
+            <img class="nav-logo" src="assets/logo-wide.svg" alt="Tesla">
+        </div>
+        <nav class="nav-links">
+            <a href="#">Vehicles</a>
+            <a href="#">Energy</a>
+            <a href="#" style="color:#457b9d;">Цэнэглэгч-ок</a>
+            <a href="#">Discover</a>
+            <div class="nav-dropdown">
+                <span>Цэс</span>
+                <img src="assets/chevron-down.svg" alt="">
+            </div>
+        </nav>
+        <div class="nav-actions">
+            <button class="btn btn-fill-black">Туршилтын жолоодлого</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <img class="hero-bg" src="assets/hero-bg.png" alt="Model Y L Premium">
+    <div class="hero-inner">
+        <h1>Introducing Model Y L Premium</h1>
+        <p class="subtitle">Three Rows, Six Seats</p>
+        <div class="hero-actions">
+            <button class="btn btn-fill-white">Shop</button>
+            <button class="btn btn-outline-white">Learn</button>
+        </div>
+    </div>
+</section>
+
+<section class="section light">
+    <div class="container split">
+        <div class="split-content">
+            <div class="split-title">
+                <h2>Full Self-Driving (Supervised)</h2>
+                <p>Makes every drive easier. Subscribe for $99/mo.</p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-num">7x</div>
+                    <div class="stat-label">Fewer Collisions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">130,000,000</div>
+                    <div class="stat-label">Miles Driven</div>
+                </div>
+            </div>
+            <div class="split-actions">
+                <button class="btn btn-outline-dark">Order</button>
+                <button class="btn btn-link-dark">
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                </button>
+            </div>
+        </div>
+        <div class="split-image">
+            <img src="assets/product-image.png" alt="Full Self-Driving">
+        </div>
+    </div>
+</section>
+
+<section class="section light">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+        <div class="section-title">
+            <div class="tagline">Gear</div>
+            <h2>Products</h2>
+            <p>Own the road with accessories built for the journey ahead</p>
+        </div>
+        <div class="products-grid">
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Wall Connector"></div>
+                <div class="product-info">
+                    <div class="product-name">Wall Connector</div>
+                    <div class="product-category">Charging</div>
+                    <div class="product-price">$450</div>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Roof Rack"></div>
+                <div class="product-info">
+                    <div class="product-name">Roof Rack</div>
+                    <div class="product-category">Model Y</div>
+                    <div class="product-price">$500</div>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Floor Mats"></div>
+                <div class="product-info">
+                    <div class="product-name">Floor Mats</div>
+                    <div class="product-category">All weather</div>
+                    <div class="product-price">$250</div>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Key Fob"></div>
+                <div class="product-info">
+                    <div class="product-name">Key Fob</div>
+                    <div class="product-category">Model 3</div>
+                    <div class="product-price">$175</div>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Aero Wheels"></div>
+                <div class="product-info">
+                    <div class="product-name">Aero Wheels</div>
+                    <div class="product-category">Performance</div>
+                    <div class="product-price">$1,200</div>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image"><img src="assets/product-image.png" alt="Sunshade"></div>
+                <div class="product-info">
+                    <div class="product-name">Sunshade</div>
+                    <div class="product-category">Glass roof</div>
+                    <div class="product-price">$120</div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-outline-dark">View all</button>
+    </div>
+</section>
+
+<section class="section dark">
+    <div class="container">
+        <div class="section-title" style="align-items:flex-start; text-align:left;">
+            <div class="tagline">Process</div>
+            <h2>Own the road in three steps</h2>
+            <p>The machine is built for the driver. The process is simple and clean.</p>
+        </div>
+        <div class="process-cols">
+            <div class="process-col">
+                <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2"><path d="M14 6h14a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M18 34h8"/><path d="M30 18l6 4-6 4"/></svg>
+                <h3>Choose your Tesla</h3>
+                <p>Pick the model that fits your life.</p>
+            </div>
+            <div class="process-col">
+                <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M8 20h32"/><path d="M20 8v32"/></svg>
+                <h3>Make it yours</h3>
+                <p>Select the options and accessories you need.</p>
+            </div>
+            <div class="process-col">
+                <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2"><path d="M6 34h36"/><path d="M10 34l4-12h16l7 8"/><circle cx="16" cy="34" r="3"/><circle cx="34" cy="34" r="3"/></svg>
+                <h3>Drive away</h3>
+                <p>Take delivery and hit the road.</p>
+            </div>
+        </div>
+        <div class="split-actions">
+            <button class="btn btn-outline-white">Order</button>
+            <button class="btn btn-link-white">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer class="section dark" style="padding-top: var(--section-padding-md); padding-bottom: var(--section-padding-md);">
+    <div class="container">
+        <div class="footer-content">
+            <img class="footer-logo" src="assets/logo-wide.svg" alt="Tesla">
+            <nav class="footer-links">
+                <a href="#">Vehicles</a>
+                <a href="#">Energy</a>
+                <a href="#">Charging</a>
+                <a href="#">Discover</a>
+                <a href="#">Shop</a>
+            </nav>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><img src="assets/social-facebook.svg" alt=""></a>
+                <a href="#" aria-label="Instagram"><img src="assets/social-instagram.svg" alt=""></a>
+                <a href="#" aria-label="X"><img src="assets/social-x.svg" alt=""></a>
+                <a href="#" aria-label="LinkedIn"><img src="assets/social-linkedin.svg" alt=""></a>
+                <a href="#" aria-label="Youtube"><img src="assets/social-youtube.svg" alt=""></a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <hr class="footer-divider">
+            <div class="footer-bottom-row">
+                <span>© 2026 Tesla. All rights reserved.</span>
+                <a href="#">Privacy</a>
+                <a href="#">Terms of use</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
